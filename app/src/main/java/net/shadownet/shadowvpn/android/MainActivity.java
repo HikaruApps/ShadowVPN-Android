@@ -394,7 +394,8 @@ public final class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        settings.setTextZoom(100);
+        // Text follows the system font size; the layout is built to grow with it.
+        settings.setTextZoom(Math.round(getResources().getConfiguration().fontScale * 100));
         webView.addJavascriptInterface(new AndroidBridge(), "ShadowVpnAndroid");
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -1190,6 +1191,8 @@ public final class MainActivity extends Activity {
     }
 
     private void toggleVpn() {
+        // A tap on the big button is felt, whether it connects or cancels.
+        if (webView != null) webView.performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM);
         if (ShadowVpnService.connected || ShadowVpnService.blocked
                 || "Подключение…".equals(ShadowVpnService.status)) {
             startService(new Intent(this, ShadowVpnService.class).setAction(ShadowVpnService.STOP));
@@ -2179,7 +2182,7 @@ public final class MainActivity extends Activity {
 
     private String cleanError(Exception error) {
         String message = error.getMessage();
-        if (message == null || message.trim().isEmpty()) return "неизвестная ошибка";
+        if (message == null || message.trim().isEmpty()) return "причина неизвестна, откройте Диагностику";
         return message.length() > 110 ? message.substring(0, 110) + "…" : message;
     }
 

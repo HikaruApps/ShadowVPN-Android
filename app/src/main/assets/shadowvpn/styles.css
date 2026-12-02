@@ -9,7 +9,7 @@
   --border-strong:#333;
   --text:#ededed;
   --text-2:#a1a1a1;
-  --text-3:#6e6e6e;
+  --text-3:#8b8b8b;
   --success:#3fb950;
   --success-soft:rgba(63,185,80,.12);
   --warning:#d29922;
@@ -79,7 +79,7 @@ img{display:block}
 .quota-track i{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;background:var(--text);transform:scaleX(0);transform-origin:left center;transition:transform 320ms var(--ease-out);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .quota-track i.unlimited{transform:scaleX(1)!important;background:var(--text-3)}
 .quota-track i.warning{background:var(--warning)}
-.quota small{display:block;margin-top:8px;color:var(--text-3);font-size:11px}
+.quota small{display:block;margin-top:8px;color:var(--text-3);font-size:12px}
 
 .stage-center{grid-row:2;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
 /* Мягкое «дыхание»: без резкого мигания и без лишней перерисовки. */
@@ -124,14 +124,14 @@ img{display:block}
 .app[data-state="blocked"] .status p{display:block}
 
 .stats{grid-row:3;display:flex;flex-direction:column;align-items:center;gap:12px}
-.stat-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stat{min-width:0;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-variant-numeric:tabular-nums}
 .stat span{display:flex;align-items:center;gap:6px;color:var(--text-3);font-size:12px}
 .stat span svg{width:14px;height:14px}
-.stat b{margin-top:4px;font-size:16px;font-weight:600}
+.stat b{margin-top:4px;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .stat small{color:var(--text-3);font-size:12px}
 
-.ip-pill{max-width:100%;height:32px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--border);border-radius:16px;color:var(--text-3);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ip-pill{max-width:100%;min-height:32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;padding:6px 14px;border:1px solid var(--border);border-radius:16px;color:var(--text-3);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ip-pill b{min-width:0;overflow:hidden;color:var(--text-2);font-weight:500;text-overflow:ellipsis}
 .ip-pill .dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:var(--text-3)}
 .ip-pill .divider{width:1px;height:14px;background:var(--border-strong)}
@@ -155,7 +155,7 @@ button,label,select,input,textarea{touch-action:manipulation}
 .server-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .server-copy b{overflow:hidden;font-size:14px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
 .server-copy small{overflow:hidden;color:var(--text-3);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
-.server-copy small .badge{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--border-strong);border-radius:4px;color:var(--text-2);font-size:10px;font-weight:600;line-height:15px;letter-spacing:.02em;vertical-align:1px}
+.server-copy small .badge{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--border-strong);border-radius:4px;color:var(--text-2);font-size:11px;font-weight:600;line-height:16px;letter-spacing:.02em;vertical-align:1px}
 .latency{flex:0 0 auto;min-width:48px;color:var(--text-3);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
 .latency.good{color:var(--success)}
 .latency.medium{color:var(--warning)}
@@ -453,9 +453,11 @@ textarea.field[rows="2"]{height:68px}
    responsive instead of frozen. */
 .lite *,.lite *::before,.lite *::after{box-shadow:none!important;animation:none!important}
 .lite .loading i{animation:spin 800ms linear infinite!important}
+@media (prefers-reduced-motion:no-preference){
 .lite .app[data-state="connecting"] .power::before{animation:spin 1.1s linear infinite!important}
 .lite .app[data-state="connected"] .power::before{animation:spin 3.2s linear infinite!important}
 .lite .power-logo,.lite .ip-pill .dot,.lite #pingButton.running svg{animation:pulse 1.5s ease-in-out infinite!important}
+}
 .lite .icon-button,.lite .server-picker,.lite .button,.lite .row,.lite .server-card,.lite .switch::before,.lite .switch::after,.lite .quota-track i,.lite .sheet-header,.lite .chips,.lite .panel-header,.lite .chips button,.lite .chip-indicator,.lite .popover button{transition:none!important}
 .lite{--sheet-open-ms:200ms;--sheet-close-ms:160ms;--scrim-open-ms:180ms;--scrim-close-ms:140ms}
 /* Still pictures (the browser preview) show the final state right away. */
