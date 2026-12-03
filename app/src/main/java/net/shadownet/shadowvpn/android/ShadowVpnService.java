@@ -161,7 +161,7 @@ public final class ShadowVpnService extends VpnService {
                 return;
             }
             status = "Ошибка: " + (error.getMessage() == null
-                    ? "не удалось подключиться" : error.getMessage());
+                    ? "не удалось подключиться, откройте Диагностику" : error.getMessage());
             addLog(status);
             if (killSwitch && tunnel != null) {
                 holdBlocked();
@@ -267,7 +267,7 @@ public final class ShadowVpnService extends VpnService {
             addLog("Соединение обновлено");
             logRelay();
         } catch (Exception error) {
-            String message = error.getMessage() == null ? "неизвестная ошибка" : error.getMessage();
+            String message = error.getMessage() == null ? "причина неизвестна" : error.getMessage();
             addLog("Не удалось обновить соединение: " + message);
             if (message.startsWith("Туннель потерян")) executor.execute(() -> connect(requests));
         }

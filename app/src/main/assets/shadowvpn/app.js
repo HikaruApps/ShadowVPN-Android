@@ -190,7 +190,7 @@
     if (!server.available) return { text: "—", cls: `bad${cached}` };
     // Only the server's port answered over the phone's network (e.g. under
     // mobile whitelists); the check through the server did not pass.
-    if (server.direct) return { text: `~${server.latency} мс`, cls: `direct${cached}` };
+    if (server.direct) return { text: "нет трафика", cls: `direct${cached}` };
     return { text: `${server.latency} мс`, cls: (server.latency < 180 ? "good" : server.latency < 450 ? "medium" : "bad") + cached };
   }
 
@@ -1057,7 +1057,13 @@
     copy.append(el("b", null, name));
     if (hint) copy.append(el("small", null, hint));
     node.append(copy);
-    if (control) node.append(control);
+    if (control) {
+      // TalkBack reads a switch or a choice by the row it sits in.
+      if (control.matches?.(".switch, select, input") && !control.hasAttribute("aria-label")) {
+        control.setAttribute("aria-label", name);
+      }
+      node.append(control);
+    }
     return node;
   }
 
@@ -1182,10 +1188,12 @@
     const s = snapshot.settings || {};
     const method = selectControl([["real","Полная"],["tcp","Быстрая"]], s.pingMethod === "tcp" ? "tcp" : "real");
     const methodHint = {
-      real: "Запрос идёт через сам сервер: рабочим считается только тот, через который открываются сайты. Серая задержка с «~»: сервер отвечает напрямую, но проверка через него не прошла (бывает при белых списках)",
+      real: "Цифра в цвете — сервер работает, чем зеленее, тем быстрее. «Нет трафика» — сервер отвечает, но интернет через него не идёт: белые списки у оператора или закончилась подписка. «—» — сервер не отвечает. Бледная цифра — прошлая проверка, нажмите на неё, чтобы проверить снова",
       tcp: "Проверяет лишь, что порт открыт. Быстро, но сломанный сервер может выглядеть рабочим"
     };
+    // The explanation is long: it gets the full width, the choice sits under it.
     const methodRow = row("Способ", null, method);
+    methodRow.classList.add("stack");
     const methodDetail = el("small", null, methodHint[method.value]);
     methodRow.querySelector(".row-copy").append(methodDetail);
     method.addEventListener("change", () => { methodDetail.textContent = methodHint[method.value]; });
